@@ -52,7 +52,11 @@
                         {% endif %}
                         {% if inline_admin_form.model_admin.show_change_link and inline_admin_form.model_admin.has_registered_model %}
                           {% with link_label=inline_admin_formset.has_change_permission|yesno:_("Change,View") link_icon=inline_admin_formset.has_change_permission|yesno:"edit,show" %}
-                            <a href="{% url inline_admin_form.model_admin.opts|admin_urlname:'change' inline_admin_form.original.pk|admin_urlquote %}" class="{{ inline_admin_formset.has_change_permission|yesno:'inlinechangelink,inlineviewlink' }}" data-bs-toggle="tooltip" data-bs-title="{{ link_label }}" aria-label="{{ link_label }}">
+                            {% if inline_admin_formset.formset.instance.pk %}
+                              {% url opts|admin_urlname:'change' inline_admin_formset.formset.instance.pk as return_url %}
+                              {% add_preserved_filters return_url as return_url %}
+                            {% endif %}
+                            <a href="{% url inline_admin_form.model_admin.opts|admin_urlname:'change' inline_admin_form.original.pk|admin_urlquote %}{% if return_url %}?_return={{ return_url|urlencode }}{% endif %}" class="{{ inline_admin_formset.has_change_permission|yesno:'inlinechangelink,inlineviewlink' }}" data-bs-toggle="tooltip" data-bs-title="{{ link_label }}" aria-label="{{ link_label }}">
                               {% icon link_icon %}
                             </a>
                           {% endwith %}
