@@ -66,6 +66,7 @@ DJBSTHEME_DEFAULTS = {
         "map-location": "bi bi-geo-alt",
         "map-cross": "bi bi-crosshair",
         "money": "bi bi-coin",
+        "openhouse": "bi bi-house-check-fill",
         "pdf": "bi bi-filetype-pdf",
         "people": "bi bi-people",
         "play": "bi bi-play-circle",
