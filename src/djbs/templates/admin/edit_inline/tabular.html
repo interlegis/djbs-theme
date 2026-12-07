@@ -1,19 +1,19 @@
 {% load i18n admin_urls static admin_modify djbs_extras %}
-<div class="card shadow-sm{% if djbs.INLINESET_STYLE == djbsc.STYLE_CARD %} mb-3{% elif djbs.INLINESET_STYLE == djbsc.STYLE_TAB %} tab-pane fade{% if forloop.first and djbs.FIELDSET_STYLE != djbs.INLINESET_STYLE %} show active{% endif %}{% elif djbs.INLINESET_STYLE == djbsc.STYLE_ACCORDION %} accordion-item{% endif %} js-inline-admin-formset inline-group" id="{{ inline_admin_formset.formset.prefix }}-group" data-inline-type="tabular" data-inline-formset="{{ inline_admin_formset.inline_formset_data }}">
-  {% if djbs.INLINESET_STYLE == djbsc.STYLE_CARD or djbs.INLINESET_STYLE == djbsc.STYLE_ACCORDION %}
-    <h6 class="{{ djbs.INLINESET_STYLE }}-header">
-      {% if djbs.INLINESET_STYLE == "accordion" %}<button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#{{ inline_admin_formset.formset.prefix }}-collapse" {% if forloop.first and djbs.FIELDSET_STYLE != djbs.INLINESET_STYLE %}aria-expanded="true" {% endif %} aria-controls="{{ inline_admin_formset.formset.prefix }}-collapse">{% endif %}
+<div class="card shadow-sm{% if inlineset_style == djbsc.STYLE_CARD %} mb-3{% elif inlineset_style == djbsc.STYLE_TAB %} tab-pane fade{% if forloop.first and fieldset_style != inlineset_style %} show active{% endif %}{% elif inlineset_style == djbsc.STYLE_ACCORDION %} accordion-item{% endif %} js-inline-admin-formset inline-group" id="{{ inline_admin_formset.formset.prefix }}-group" data-inline-type="tabular" data-inline-formset="{{ inline_admin_formset.inline_formset_data }}">
+  {% if inlineset_style == djbsc.STYLE_CARD or inlineset_style == djbsc.STYLE_ACCORDION %}
+    <h6 class="{{ inlineset_style }}-header">
+      {% if inlineset_style == "accordion" %}<button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#{{ inline_admin_formset.formset.prefix }}-collapse" {% if forloop.first and fieldset_style != inlineset_style %}aria-expanded="true" {% endif %} aria-controls="{{ inline_admin_formset.formset.prefix }}-collapse">{% endif %}
       {% if inline_admin_formset.formset.max_num == 1 %}
         {{ inline_admin_formset.opts.verbose_name|upper }}
       {% else %}
         {{ inline_admin_formset.opts.verbose_name_plural|upper }}
       {% endif %}
-      {% if djbs.INLINESET_STYLE == "accordion" %}</button>{% endif %}
+      {% if inlineset_style == "accordion" %}</button>{% endif %}
     </h6>
   {% endif %}
-  <div id="{{ inline_admin_formset.formset.prefix }}-collapse" class="card-body {% if djbs.INLINESET_STYLE == djbsc.STYLE_ACCORDION %}accordion-collapse collapse{% if forloop.first and djbs.FIELDSET_STYLE != djbs.INLINESET_STYLE %} show active{% endif %}{% endif %} tabular inline-related {% if forloop.last %}last-related{% endif %}"{% if djbs.INLINESET_STYLE == djbsc.STYLE_ACCORDION %} data-bs-parent="#fieldsetAccordion"{% endif %}>
+  <div id="{{ inline_admin_formset.formset.prefix }}-collapse" class="card-body {% if inlineset_style == djbsc.STYLE_ACCORDION %}accordion-collapse collapse{% if forloop.first and fieldset_style != inlineset_style %} show active{% endif %}{% endif %} tabular inline-related {% if forloop.last %}last-related{% endif %}"{% if inlineset_style == djbsc.STYLE_ACCORDION %} data-bs-parent="#fieldsetAccordion"{% endif %}>
     {{ inline_admin_formset.formset.management_form }}
-    <fieldset class="{% if djbs.INLINESET_STYLE == djbsc.STYLE_ACCORDION %}accordion-body{% endif %} module {{ inline_admin_formset.classes }}">
+    <fieldset class="{% if inlineset_style == djbsc.STYLE_ACCORDION %}accordion-body{% endif %} module {{ inline_admin_formset.classes }}">
       {{ inline_admin_formset.formset.non_form_errors }}
       <div class="table-responsive">
         <table class="table table-hover">

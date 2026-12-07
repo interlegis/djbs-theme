@@ -77,7 +77,7 @@
             <div class="accordion" id="fieldsetAccordion">
           {% endif %}
           {% for fieldset in adminform %}
-            {% include "admin/includes/fieldset.html" with fieldset_style=fieldset_style %}
+            {% include "admin/includes/fieldset.html" with heading_level=5 prefix="fieldset" id_prefix=0 id_suffix=forloop.counter0 fieldset_style=fieldset_style %}
           {% endfor %}
           {% if fieldset_style != inlineset_style %}
             {% if fieldset_style == djbsc.STYLE_TAB and adminform.fieldsets|length > 1 or fieldset_style == djbsc.STYLE_TAB and inlineset_style == djbsc.STYLE_TAB and inline_admin_formsets|length > 0 or fieldset_style == djbsc.STYLE_ACCORDION %}
@@ -102,7 +102,7 @@
             {% endif %}
           {% endif %}
           {% for inline_admin_formset in inline_admin_formsets %}
-            {% include inline_admin_formset.opts.template %}
+            {% include inline_admin_formset.opts.template with fieldset_style=fieldset_style inlineset_style=inlineset_style %}
           {% endfor %}
           {% if inlineset_style == djbsc.STYLE_TAB or inlineset_style == djbsc.STYLE_ACCORDION %}
             </div> {# closes the div openned before for #}

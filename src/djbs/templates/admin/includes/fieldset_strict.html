@@ -1,10 +1,10 @@
 {% load djbs_extras %}
-<fieldset class="card mb-3 shadow-sm module aligned {{ fieldset.classes }}">
+<fieldset class="card mb-3 shadow-sm module aligned {{ fieldset.classes }}"{% if fieldset.name and fieldset_style == djbsc.STYLE_CARD %} aria-labelledby="{{ prefix }}-{{ id_prefix}}-{{ id_suffix }}-heading"{% endif %}>
   {% if fieldset.name and fieldset_style == djbsc.STYLE_CARD %}
-    <h5 class="card-header{% if fieldset|has_errors %} text-danger{% endif %}">
+    <h{{ heading_level|default:5 }} id="{{ prefix }}-{{ id_prefix}}-{{ id_suffix }}-heading" class="card-header{% if fieldset|has_errors %} text-danger{% endif %}">
       {% if fieldset|has_errors %}{% icon "error" %}{% endif %}
       {{ fieldset.name }}
-    </h5>
+    </h{{ heading_level|default:5 }}>
   {% endif %}
   <div class="card-body">
     {% if fieldset.description %}<h6 class="card-subtitle">{{ fieldset.description|safe }}</h6>{% endif %}
