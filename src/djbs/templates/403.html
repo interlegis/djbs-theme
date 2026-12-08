@@ -1,0 +1,22 @@
+{% extends "djbs/base.html" %}
+{% load static i18n %}
+
+{% block content %}
+  <div class="d-flex flex-column flex-md-row justify-content-center align-items-center p-2 w-100 h-100 gap-5">
+    <div class="flex-shrink-0">
+      <img src="{% static "img/Http403.gif" %}" alt="{% translate "Forbidden" %}">
+    </div>
+    <div class="card flex-grow-1 px-5">
+      <div class="card-body">
+        <h5 class="card-title">{% translate "Out!!!!!" %}</h5>
+        <h6 class="card-subtitle mb-2 text-body-secondary">{% translate "Acces forbidden (403)" %}</h6>
+        <p class="card-text">{% translate "Sorry, you don't have permission to access this page." %}</p>
+        {% if exception %}
+          <p class="text-muted">{{ exception }}</p>
+        {% endif %}
+        <a href="{% url "admin:index" %}" class="card-link">{% translate "Home" %}</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
